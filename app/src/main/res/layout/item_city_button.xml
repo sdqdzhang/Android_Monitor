@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="4dp">
+    <TextView
+    android:id="@+id/tv_city_button"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:gravity="center"
+    android:text="城市名"
+    android:textColor="@android:color/white"
+    android:background="@drawable/selector_city_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:singleLine="true"
+    android:ellipsize="end"
+    android:textSize="14sp" />
+
+</LinearLayout>

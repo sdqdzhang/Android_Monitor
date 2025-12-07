@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>2&period; &#x67b6;&#x6784;&#x6a21;&#x5f0f;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <p># 🚀 Android 客户端性能监控 SDK (Performance Monitor SDK)</p>
+<p>这是一个用于实时监控 Android 应用程序**流畅度 (FPS)** 和**应用无响应 (ANR)** 的高性能客户端 SDK。SDK 采用模块化设计，具备低耦合、高精确度的特点，可作为独立组件轻松集成到任何 Android 项目中。</p>
+<hr>
+<p>## 🎯 核心功能与技术亮点 (Key Features &amp; Highlights)</p>
+<p>| 功能模块 | 核心技术方案 | 描述 |</p>
+<p>| :--- | :--- | :--- |</p>
+<p>| **流畅性监控 (FPS)** | **Choreographer 机制** | 基于 V-Sync 信号的帧绘制回调机制，精确计算两次绘制之间的间隔时间，实时报告丢帧数（卡顿情况）。 |</p>
+<p>| **ANR 监控** | **WatchDog &amp; SIGQUIT 信号捕获** | 使用独立的 WatchDog 线程定时检测主线程 Handler 消息处理是否超时（默认 5 秒）。超时后，通过发送 **SIGQUIT (信号 3)** 机制，精确捕获主线程的完整堆栈信息。 |</p>
+<p>| **架构设计** | **模块化与解耦** | SDK 以独立的 <code>monitor\_sdk</code> 模块形式存在，通过接口通信，不耦合业务逻辑。 |</p>
+<hr>
+<p>## 📦 项目结构与架构设计</p>
+<p>项目遵循标准的 MVVM 架构，并采用以下设计模式确保 SDK 的可维护性和可扩展性：</p>
+<p>### 1. 模块结构
+. ├── app/ # 业务应用模块 (Weather App，用于测试 SDK) │ ├── ui/ │ ├── data/ │ └── MainActivity.java # SDK 初始化入口 └── monitor_sdk/ # 性能监控 SDK 模块 (独立 Library) ├── AnrMonitor.java # ANR 监控实现 ├── FpsMonitor.java # 流畅性监控实现 └── PerformanceManager.java # SDK 门面</p>
+<h3 id="2-架构模式">2. 架构模式</h3>
+<p>* **门面模式 (Facade Pattern)**：<code>PerformanceManager</code> 作为 SDK 的唯一入口，封装了 <code>AnrMonitor</code> 和 <code>FpsMonitor</code> 的复杂细节，对外提供简单的 <code>init()</code> 和 <code>start()</code> 方法。</p>
+<p>* **依赖倒置原则 (DIP)**：App 模块依赖于抽象接口 <code>PerformanceListener</code>，实现了 App（高层）与 SDK 具体实现类（低层）的解耦。</p>
+<hr>
+<p>## 🛠️ SDK 集成与使用指南</p>
+<p>### 1. Gradle 依赖配置</p>
+<p>确保在项目的 <code>settings.gradle.kts</code> 中包含 <code>monitor\_sdk</code> 模块，并在 <code>app/build.gradle.kts</code> 中添加依赖：</p>
+<pre><code class="language-kotlin">
+<span class="hljs-comment">// app/build.gradle.kts</span>
+
+
+
+dependencies {
+
+&amp;nbsp;   <span class="hljs-comment">// 引用 SDK 模块</span>
+
+&amp;nbsp;   implementation(project(<span class="hljs-string">&quot;:monitor\_sdk&quot;</span>))
+
+}
+
+</code></pre>
+
+            
+            
+        </body>
+        </html>
