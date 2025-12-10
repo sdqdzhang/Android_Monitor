@@ -28,7 +28,6 @@ public class AnrMonitor extends Thread {
             mMainHandler.post(mTicker); // 投递任务
 
             try {
-                // 等待超时时间，看主线程是否将 mIsMainThreadResponding 置为 true
                 Thread.sleep(ANR_THRESHOLD_MS);
             } catch (InterruptedException e) {
                 // 线程被中断，退出循环
@@ -59,6 +58,6 @@ public class AnrMonitor extends Thread {
 
     public void shutdown() {
         mShouldStop = true;
-        interrupt(); // 中断 sleep
+        interrupt();
     }
 }

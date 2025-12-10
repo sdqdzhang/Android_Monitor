@@ -4,7 +4,7 @@ import android.view.Choreographer;
 import java.util.concurrent.TimeUnit;
 
 public class FpsMonitor {
-    // 60fps 对应的帧间隔时间，单位：纳秒
+    // 60fps 对应的帧间隔时间，单位纳秒
     private static final long FRAME_INTERVAL_NANOS = TimeUnit.MILLISECONDS.toNanos(16);
 
     private long mLastFrameTimeNanos = 0;

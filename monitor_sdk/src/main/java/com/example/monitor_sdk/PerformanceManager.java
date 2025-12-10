@@ -9,16 +9,12 @@ public class PerformanceManager {
     private boolean isInitialized = false;
 
     private PerformanceManager() {
-        // 私有构造函数，确保单例
     }
 
     public static PerformanceManager getInstance() {
         return INSTANCE;
     }
 
-    /**
-     * 初始化 SDK
-     */
     public void init(PerformanceConfig config) {
         if (isInitialized) {
             System.err.println("PerformanceManager already initialized.");
@@ -42,7 +38,6 @@ public class PerformanceManager {
         isInitialized = true;
     }
 
-    // 可选：提供停止所有监控的方法
     public void stop() {
         if (fpsMonitor != null) {
             fpsMonitor.stop();
